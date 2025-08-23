@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { Form, Input, Button, Card, Typography, message, Divider, Row, Col } from 'antd';
-import { UserOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
+import { Form, Input, Button, Card, Typography, Divider, } from 'antd';
+import { LockOutlined, MailOutlined } from '@ant-design/icons';
 
 
 const { Title, Text } = Typography;
@@ -12,7 +12,7 @@ export default function Login() {
 
   const [loading, setLoading] = useState(false);
 
-  const [error, setError] = useState('');
+
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -20,8 +20,11 @@ export default function Login() {
     setLoading(true);
     try {
       await login(e);
+      setLoading(false);
     } catch (err) {
-      setError(err.message || 'Giriş başarısız');
+
+      //ERROR YAKALAMA
+      // setError(err.message || 'Giriş başarısız');
     }
   };
 
@@ -111,14 +114,5 @@ export default function Login() {
         </Button>
       </Card>
     </div>
-
-
-
-
-
-
-
-
-
   );
 }
